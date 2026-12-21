@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://triathlete_main"]
+[gd_scene load_steps=7 format=3 uid="uid://triathlete_main"]
 
 [ext_resource type="PackedScene" path="res://scenes/Character.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/preview_controls.gd" id="2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.35, 0.6, 0.85, 1)
@@ -26,6 +27,7 @@ albedo_color = Color(0.85, 0.8, 0.65, 1)
 roughness = 0.9
 
 [node name="Main" type="Node3D"]
+script = ExtResource("2")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Env")
@@ -43,5 +45,10 @@ surface_material_override/0 = SubResource("GroundMat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 1.6, 3.2)
-fov = 50.0
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 1.45, 2.3)
+fov = 45.0
+
+[node name="FaceCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.85)
+fov = 40.0
+current = false
