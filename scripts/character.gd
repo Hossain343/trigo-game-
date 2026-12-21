@@ -367,8 +367,8 @@ func build_character() -> void:
 	arm_r_shoulder = _build_arm("ArmR", Vector3(0.28, 0.50, 0), skin_mat, skin_shadow_mat, black_mat, tattoo_mat, watch_mat, watch_face_mat, nail_mat, false)
 
 	# ===== LEGS =====
-	leg_l_hip = _build_leg("LegL", Vector3(-0.11, -0.08, 0), skin_mat, suit_plain_mat, shoe_mat, sole_mat, nail_mat)
-	leg_r_hip = _build_leg("LegR", Vector3(0.11, -0.08, 0), skin_mat, suit_plain_mat, shoe_mat, sole_mat, nail_mat)
+	leg_l_hip = _build_leg("LegL", Vector3(-0.11, -0.08, 0), skin_mat, skin_shadow_mat, suit_plain_mat, shoe_mat, sole_mat, black_mat, nail_mat)
+	leg_r_hip = _build_leg("LegR", Vector3(0.11, -0.08, 0), skin_mat, skin_shadow_mat, suit_plain_mat, shoe_mat, sole_mat, black_mat, nail_mat)
 
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
@@ -449,7 +449,7 @@ func _build_arm(arm_name: String, shoulder_pos: Vector3, skin_mat: Material, ski
 
 	return shoulder
 
-func _build_leg(leg_name: String, hip_pos: Vector3, skin_mat: Material, suit_mat: Material, shoe_mat: Material, sole_mat: Material, nail_mat: Material) -> Node3D:
+func _build_leg(leg_name: String, hip_pos: Vector3, skin_mat: Material, skin_shadow_mat: Material, suit_mat: Material, shoe_mat: Material, sole_mat: Material, black_mat: Material, nail_mat: Material) -> Node3D:
 	var hip := Node3D.new()
 	hip.name = leg_name + "_Hip"
 	hip.position = hip_pos
@@ -609,7 +609,7 @@ func _update_blink(delta: float) -> void:
 		_blink_timer = randf_range(2.5, 5.0)
 	if _blinking > 0.0:
 		_blinking -= delta
-		var k := 1.0 - abs(_blinking - 0.09) / 0.09
+		var k: float = 1.0 - absf(_blinking - 0.09) / 0.09
 		eye_lid_l.scale = Vector3(1.25, 0.5 + k * 0.9, 0.6)
 		eye_lid_r.scale = Vector3(1.25, 0.5 + k * 0.9, 0.6)
 	else:
