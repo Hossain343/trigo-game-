@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://triathlete_character"]
+
+[ext_resource type="Script" path="res://scripts/character.gd" id="1"]
+
+[node name="Character" type="CharacterBody3D"]
+script = ExtResource("1")
+skin_color = Color(0.78, 0.53, 0.36, 1)
+cap_color = Color(0.95, 0.78, 0.2, 1)
+suit_color = Color(0.05, 0.05, 0.06, 1)
+suit_accent_color = Color(0.75, 0.12, 0.14, 1)
+has_beard = true
+has_goggles = true
+has_watch = true
+has_tattoo = true
+show_bib = true
+race_number = "5"
+animation_mode = "idle"
